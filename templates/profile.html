@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - My Flask Website{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 30px;">
+    <div style="background: linear-gradient(135deg, #007bff, #0056b3); color: white; padding: 30px; border-radius: 8px; margin-bottom: 30px;">
+        <h1 style="margin: 0; border: none; color: white;">👋 Hello, {{ current_user.username }}!</h1>
+        <p style="margin: 10px 0 0 0; opacity: 0.9;">Welcome to your personal profile page</p>
+    </div>
+</div>
+
+<!-- User Info Card -->
+<div style="background-color: white; border: 1px solid #ddd; border-radius: 8px; padding: 25px; margin-bottom: 30px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <h2 style="color: #333; margin-bottom: 20px;">Account Information</h2>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div>
+            <p style="margin: 10px 0;"><strong>👤 Username:</strong> {{ current_user.username }}</p>
+            <p style="margin: 10px 0;"><strong>📧 Email:</strong> {{ current_user.email }}</p>
+        </div>
+        <div>
+            <p style="margin: 10px 0;"><strong>📅 Member Since:</strong> {{ current_user.created_at.strftime('%B %d, %Y') }}</p>
+            <p style="margin: 10px 0;"><strong>💬 Total Messages:</strong> {{ messages|length }}</p>
+        </div>
+    </div>
+</div>
+
+<!-- User's Messages -->
+<div style="background-color: #f8f9fa; padding: 25px; border-radius: 8px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2 style="color: #333; margin: 0;">Your Messages</h2>
+        <a href="{{ url_for('contact') }}" 
+           style="background-color: #28a745; color: white; padding: 10px 15px; text-decoration: none; border-radius: 4px; font-size: 14px;">
+            ✏️ Send New Message
+        </a>
+    </div>
+    
+    {% if messages %}
+        {% for message in messages %}
+            <div style="background-color: white; border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+                    <div>
+                        <h3 style="margin: 0; color: #333; font-size: 18px;">Message #{{ message.id }}</h3>
+                        <p style="margin: 5px 0; color: #666; font-size: 14px;">
+                            🕒 Sent on {{ message.timestamp.strftime('%B %d, %Y at %I:%M %p') }}
+                        </p>
+                    </div>
+                    <div style="text-align: right;">
+                        <span style="background-color: #007bff; color: white; padding: 4px 8px; border-radius: 12px; font-size: 12px;">
+                            Yours
+                        </span>
+                    </div>
+                </div>
+                
+                <div style="border-top: 1px solid #eee; padding-top: 15px;">
+                    <p style="margin: 0 0 10px 0; color: #666;"><strong>From:</strong> {{ message.name }} ({{ message.email }})</p>
+                    <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; border-left: 4px solid #007bff;">
+                        <p style="margin: 0; line-height: 1.5; color: #333;">
+                            {{ message.message[:200] }}
+                            {% if message.message|length > 200 %}
+                                <span style="color: #666;">...</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div style="text-align: center; padding: 40px; background-color: white; border-radius: 8px; border: 1px solid #ddd;">
+            <div style="font-size: 48px; margin-bottom: 20px;">📝</div>
+            <h3 style="color: #666; margin-bottom: 10px;">No Messages Yet</h3>
+            <p style="color: #666; margin-bottom: 20px;">You haven't sent any messages yet. Why not send your first one?</p>
+            <a href="{{ url_for('contact') }}" 
+               style="background-color: #007bff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 4px; font-weight: bold;">
+                Send Your First Message
+            </a>
+        </div>
+    {% endif %}
+</div>
+
+<div style="margin-top: 30px; text-align: center;">
+    <a href="{{ url_for('logout') }}" 
+       style="color: #dc3545; text-decoration: none; font-weight: bold;">
+        🚪 Logout
+    </a>
+</div>
+{% endblock %}

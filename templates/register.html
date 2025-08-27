@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Register - My Flask Website{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 0 auto; padding: 20px;">
+    <h1>Create Your Account</h1>
+    <p style="color: #666; margin-bottom: 30px;">Join our community and start sending messages!</p>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div style="padding: 15px; margin: 20px 0; border-radius: 4px; 
+                            {% if category == 'success' %}
+                                background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb;
+                            {% elif category == 'error' %}
+                                background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb;
+                            {% endif %}">
+                    <strong>
+                        {% if category == 'success' %}✅{% elif category == 'error' %}❌{% endif %}
+                    </strong>
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" style="background-color: #f8f9fa; padding: 30px; border-radius: 8px; border: 1px solid #ddd;">
+        <div style="margin-bottom: 20px;">
+            <label for="username" style="display: block; margin-bottom: 8px; font-weight: bold; color: #333;">
+                Username: <span style="color: red;">*</span>
+            </label>
+            <input type="text" id="username" name="username" required minlength="3" maxlength="80"
+                   style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 4px; box-sizing: border-box; font-size: 16px;"
+                   placeholder="Enter your username (minimum 3 characters)">
+            <small style="color: #666; display: block; margin-top: 5px;">Choose a unique username (3-80 characters)</small>
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            <label for="email" style="display: block; margin-bottom: 8px; font-weight: bold; color: #333;">
+                Email Address: <span style="color: red;">*</span>
+            </label>
+            <input type="email" id="email" name="email" required maxlength="120"
+                   style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 4px; box-sizing: border-box; font-size: 16px;"
+                   placeholder="Enter your email address">
+            <small style="color: #666; display: block; margin-top: 5px;">We'll never share your email with anyone</small>
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            <label for="password" style="display: block; margin-bottom: 8px; font-weight: bold; color: #333;">
+                Password: <span style="color: red;">*</span>
+            </label>
+            <input type="password" id="password" name="password" required minlength="6"
+                   style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 4px; box-sizing: border-box; font-size: 16px;"
+                   placeholder="Enter a secure password">
+            <small style="color: #666; display: block; margin-top: 5px;">Minimum 6 characters</small>
+        </div>
+        
+        <div style="margin-bottom: 25px;">
+            <label for="confirm_password" style="display: block; margin-bottom: 8px; font-weight: bold; color: #333;">
+                Confirm Password: <span style="color: red;">*</span>
+            </label>
+            <input type="password" id="confirm_password" name="confirm_password" required minlength="6"
+                   style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 4px; box-sizing: border-box; font-size: 16px;"
+                   placeholder="Confirm your password">
+            <small style="color: #666; display: block; margin-top: 5px;">Must match your password exactly</small>
+        </div>
+        
+        <button type="submit" 
+                style="width: 100%; background-color: #28a745; color: white; padding: 15px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; font-weight: bold; transition: background-color 0.3s;">
+            🚀 Create Account
+        </button>
+    </form>
+    
+    <div style="text-align: center; margin-top: 20px; padding: 20px; border-top: 1px solid #ddd;">
+        <p style="color: #666;">Already have an account?</p>
+        <a href="{{ url_for('login') }}" 
+           style="color: #007bff; text-decoration: none; font-weight: bold;">
+            Sign In Here
+        </a>
+    </div>
+</div>
+{% endblock %}

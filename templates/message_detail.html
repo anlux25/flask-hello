@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Message from {{ message.name }} - My Flask Website{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 20px;">
+    <a href="{{ url_for('admin') }}" style="color: #007bff; text-decoration: none;">← Back to Admin Dashboard</a>
+</div>
+
+<div style="background-color: white; border: 1px solid #ddd; border-radius: 8px; padding: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+    <div style="border-bottom: 2px solid #007bff; padding-bottom: 20px; margin-bottom: 30px;">
+        <h1 style="margin: 0; color: #333;">Message from {{ message.name }}</h1>
+        <div style="margin-top: 10px; color: #666;">
+            <p style="margin: 5px 0; font-size: 16px;">
+                <strong>📧 Email:</strong> 
+                <a href="mailto:{{ message.email }}" style="color: #007bff;">{{ message.email }}</a>
+            </p>
+            <p style="margin: 5px 0; font-size: 16px;">
+                <strong>🕒 Submitted:</strong> {{ message.timestamp.strftime('%A, %B %d, %Y at %I:%M %p') }}
+            </p>
+            <p style="margin: 5px 0; font-size: 16px;">
+                <strong>🆔 Message ID:</strong> #{{ message.id }}
+            </p>
+        </div>
+    </div>
+    
+    <div>
+        <h2 style="color: #333; margin-bottom: 15px;">Message Content</h2>
+        <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 4px solid #007bff; font-size: 16px; line-height: 1.6;">
+            {{ message.message|replace('\n', '<br>')|safe }}
+        </div>
+    </div>
+    
+    <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <a href="mailto:{{ message.email }}?subject=Re: Your message to My Flask Website" 
+               style="background-color: #28a745; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; margin-right: 10px;">
+                📧 Reply via Email
+            </a>
+        </div>
+        
+        <form method="POST" action="{{ url_for('delete_message', message_id=message.id) }}" 
+              style="display: inline-block;" 
+              onsubmit="return confirm('Are you sure you want to delete this message? This action cannot be undone.')">
+            <button type="submit" 
+                    style="background-color: #dc3545; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer;">
+                🗑️ Delete Message
+            </button>
+        </form>
+    </div>
+</div>
+
+<div style="margin-top: 30px; text-align: center; color: #666;">
+    <p>Message {{ message.id }} of {{ total_messages }} total messages</p>
+</div>
+{% endblock %}

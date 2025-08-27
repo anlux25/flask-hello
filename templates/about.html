@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}About - My Flask Website{% endblock %}
+
+{% block content %}
+<h1>About This Project</h1>
+
+<div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+    <h2>Project Overview</h2>
+    <p>This is a simple Flask web application that I built while learning web development. It demonstrates several key concepts:</p>
+    
+    <ul style="line-height: 1.6;">
+        <li><strong>Flask Framework:</strong> Using Python's Flask micro-framework for web development</li>
+        <li><strong>Template Inheritance:</strong> All pages extend from a common base template</li>
+        <li><strong>Routing:</strong> Different URLs leading to different pages</li>
+        <li><strong>Static Navigation:</strong> Consistent navigation across all pages</li>
+    </ul>
+</div>
+
+<h2>Technologies Used</h2>
+<div style="display: flex; gap: 15px; flex-wrap: wrap; margin: 20px 0;">
+    <span style="background-color: #007bff; color: white; padding: 8px 16px; border-radius: 20px;">Python</span>
+    <span style="background-color: #28a745; color: white; padding: 8px 16px; border-radius: 20px;">Flask</span>
+    <span style="background-color: #fd7e14; color: white; padding: 8px 16px; border-radius: 20px;">HTML</span>
+    <span style="background-color: #6f42c1; color: white; padding: 8px 16px; border-radius: 20px;">CSS</span>
+    <span style="background-color: #20c997; color: white; padding: 8px 16px; border-radius: 20px;">Jinja2</span>
+</div>
+
+<h2>Learning Journey</h2>
+<p>As I continue learning web development, I plan to add more features to this application, such as:</p>
+<ul>
+    <li>Form handling and user input</li>
+    <li>Database integration</li>
+    <li>User authentication</li>
+    <li>REST API endpoints</li>
+    <li>Enhanced styling and responsiveness</li>
+</ul>
+
+<p><a href="{{ url_for('home') }}">← Back to Home</a> | <a href="{{ url_for('contact') }}">Contact Me →</a></p>
+{% endblock %}

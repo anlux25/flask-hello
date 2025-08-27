@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - My Flask Website{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+    <h1>Admin Dashboard</h1>
+    <div style="background-color: #007bff; color: white; padding: 10px 20px; border-radius: 20px;">
+        Total Messages: <strong>{{ total }}</strong>
+    </div>
+</div>
+
+<!-- Flash Messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div style="padding: 15px; margin: 20px 0; border-radius: 4px; 
+                        {% if category == 'success' %}
+                            background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb;
+                        {% elif category == 'error' %}
+                            background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb;
+                        {% endif %}">
+                <strong>
+                    {% if category == 'success' %}✅{% elif category == 'error' %}❌{% endif %}
+                </strong>
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+{% if messages %}
+    <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+        <h2>Contact Messages</h2>
+        <p style="color: #666; margin-bottom: 20px;">All messages are displayed newest first.</p>
+        
+        {% for message in messages %}
+            <div style="background-color: white; border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+                    <div>
+                        <h3 style="margin: 0; color: #333;">{{ message.name }}</h3>
+                        <p style="margin: 5px 0; color: #666; font-size: 14px;">
+                            📧 {{ message.email }} | 
+                            🕒 {{ message.timestamp.strftime('%B %d, %Y at %I:%M %p') }}
+                        </p>
+                    </div>
+                    <div>
+                        <a href="{{ url_for('view_message', message_id=message.id) }}" 
+                           style="background-color: #17a2b8; color: white; padding: 5px 10px; text-decoration: none; border-radius: 3px; font-size: 12px; margin-right: 5px;">
+                            View Full
+                        </a>
+                        <form method="POST" action="{{ url_for('delete_message', message_id=message.id) }}" 
+                              style="display: inline-block;" 
+                              onsubmit="return confirm('Are you sure you want to delete this message?')">
+                            <button type="submit" 
+                                    style="background-color: #dc3545; color: white; padding: 5px 10px; border: none; border-radius: 3px; font-size: 12px; cursor: pointer;">
+                                Delete
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; border-left: 4px solid #007bff;">
+                    <p style="margin: 0; line-height: 1.5;">
+                        {{ message.message[:200] }}
+                        {% if message.message|length > 200 %}
+                            <span style="color: #666;">... <a href="{{ url_for('view_message', message_id=message.id) }}">read more</a></span>
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div style="text-align: center; padding: 40px; background-color: #f8f9fa; border-radius: 8px;">
+        <h2 style="color: #666;">No Messages Yet</h2>
+        <p>No contact messages have been submitted yet.</p>
+        <a href="{{ url_for('contact') }}" style="display: inline-block; background-color: #007bff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 4px;">
+            Go to Contact Form
+        </a>
+    </div>
+{% endif %}
+
+<div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd; text-align: center;">
+    <a href="{{ url_for('home') }}" style="color: #007bff; text-decoration: none;">← Back to Home</a> |
+    <a href="{{ url_for('contact') }}" style="color: #007bff; text-decoration: none;">Contact Form</a>
+</div>
+{% endblock %}
